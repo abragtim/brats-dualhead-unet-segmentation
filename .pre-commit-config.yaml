@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: uv-format
+        name: uv format --check
+        entry: uv format --check
+        language: system
+        pass_filenames: false
+      - id: mypy
+        name: mypy .
+        entry: mypy .
+        language: system
+        pass_filenames: false
