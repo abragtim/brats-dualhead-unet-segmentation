@@ -1,0 +1,17 @@
+defaults:
+  - data: brats2p5d
+  - model: unet2p5d
+  - trainer: default
+  - logging: wandb
+  - _self_
+
+seed: 42
+experiment_name: brats2d-unet
+
+output_dir: ${hydra:runtime.output_dir}
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}

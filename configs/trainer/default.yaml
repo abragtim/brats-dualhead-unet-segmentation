@@ -1,0 +1,14 @@
+_target_: lightning.Trainer
+max_epochs: 300
+accelerator: mps  # Uses MPS on Apple Silicon; assume GPU is available
+devices: 1
+#precision: ... or use plugins._target_: lightning.pytorch.plugins.precision.MixedPrecision / ...
+log_every_n_steps: 125
+val_check_interval: 125.0  # steps, not epochs, max is number of batches
+enable_checkpointing: true
+default_root_dir: ${output_dir}
+
+plugins:
+    _target_: lightning.pytorch.plugins.precision.MixedPrecision
+    precision: bf16-mixed
+    device: mps

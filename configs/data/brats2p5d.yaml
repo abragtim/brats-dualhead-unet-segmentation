@@ -1,0 +1,19 @@
+_target_: brats2d.datamodule.BraTS2P5DDataModule
+
+train_list: data/datalists/brats2d_train.json
+val_list: data/datalists/brats2d_val.json
+data_root: data
+
+batch_size: 8
+num_workers: 8
+pin_memory: false
+persistent_workers: true
+
+image_size: [240, 240]
+context_slices: 3
+intensity_norm: true
+augmentation:
+  enabled: true
+  prob_flip: 0.25
+  prob_rotate: 0.15
+  prob_intensity: 0.10

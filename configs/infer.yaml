@@ -1,0 +1,22 @@
+defaults:
+  - model: unet2p5d
+  - _self_
+
+checkpoint_path: checkpoints/baseline-unet.ckpt
+datalist_path: data/datalists/brats2d_test.json
+data_root: data
+output_path: data/submission
+device: cpu
+image_size: [240, 240]
+context_slices: 3
+thresholds:
+  wt: 0.5
+  tc: 0.5
+  et: 0.5
+save_npy: true
+save_nii: true
+compress_nifti: true
+
+hydra:
+  run:
+    dir: outputs/infer/${now:%Y-%m-%d}/${now:%H-%M-%S}

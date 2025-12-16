@@ -1,0 +1,9 @@
+logger:
+  _target_: pytorch_lightning.loggers.WandbLogger
+  project: brats2d-unet
+  entity: null
+  tags:
+    - brats2d
+    - ${model._target_}
+  log_model: true
+  save_dir: ${output_dir}

@@ -1,0 +1,21 @@
+_target_: brats2d.models.unet2d_dualhead_module.UNet2DDualheadModule
+
+in_channels: 12  # 3 * context slices
+out_channels: 3
+channels: [32, 64, 128, 256, 320, 32]
+dropout: 0
+
+learning_rate: 1e-3
+weight_decay: 1e-4
+
+loss:
+  dice_weight: 0.5
+  ce_weight: 0.5
+  sigmoid: true
+
+scheduler:
+  warmup_epochs: 5
+  warmup_start_factor: 0.1
+  min_lr: 3e-5
+
+threshold: 0.5
